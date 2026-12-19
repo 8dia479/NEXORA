@@ -4,6 +4,7 @@
 
 #if defined(_WIN32)
 #include <windows.h>
+#include <shellapi.h>
 
 #if defined(NEXORA_ENABLE_CEF)
 #include "include/cef_app.h"
