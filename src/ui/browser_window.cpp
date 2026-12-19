@@ -417,10 +417,13 @@ void BrowserWindow::HandleKeyDown(int virtual_key, bool ctrl_pressed, bool shift
             }
             case 0x09: { // Tab
                 LOG_INFO << "Shortcut: Ctrl+Tab (Cycle Tabs)";
-                int cur_idx = tab_bar_.GetActiveTabIndex();
-                if (cur_idx >= 0 && tab_bar_.GetTabCount() > 0) {
-                    int next_idx = shift_pressed ? ((cur_idx - 1 + tab_bar_.GetTabCount()) % tab_bar_.GetTabCount())
-                                                 : ((cur_idx + 1) % tab_bar_.GetTabCount());
+                const size_t tab_count = tab_bar_.GetTabCount();
+                const int active_idx = tab_bar_.GetActiveTabIndex();
+                if (active_idx >= 0 && tab_count > 0) {
+                    const size_t cur_idx = static_cast<size_t>(active_idx);
+                    const size_t next_idx = shift_pressed
+                        ? (cur_idx + tab_count - 1) % tab_count
+                        : (cur_idx + 1) % tab_count;
                     tab_bar_.SelectTabByIndex(next_idx);
                 }
                 break;
