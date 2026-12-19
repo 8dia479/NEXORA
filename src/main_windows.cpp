@@ -15,14 +15,34 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
 
     int argc = 0;
     LPWSTR* argv_w = CommandLineToArgvW(GetCommandLineW(), &argc);
+    if (argv_w == nullptr) {
+        LOG_ERROR << "CommandLineToArgvW failed";
+        return 1;
+    }
+
     std::vector<std::string> args;
     std::vector<char*> argv_vec;
+    args.reserve(static_cast<size_t>(argc));
+    argv_vec.reserve(static_cast<size_t>(argc) + 1);
 
     for (int i = 0; i < argc; ++i) {
-        int count = WideCharToMultiByte(CP_UTF8, 0, argv_w[i], -1, nullptr, 0, nullptr, nullptr);
-        std::string str(count - 1, '\0');
-        WideCharToMultiByte(CP_UTF8, 0, argv_w[i], -1, &str[0], count, nullptr, nullptr);
-        args.push_back(str);
+        const int count = WideCharToMultiByte(CP_UTF8, 0, argv_w[i], -1, nullptr, 0, nullptr, nullptr);
+        if (count <= 0) {
+            LocalFree(argv_w);
+            LOG_ERROR << "Failed to convert command-line argument to UTF-8";
+            return 1;
+        }
+
+        std::string str(static_cast<size_t>(count), '\0');
+        const int written = WideCharToMultiByte(CP_UTF8, 0, argv_w[i], -1, str.data(), count, nullptr, nullptr);
+        if (written <= 0) {
+            LocalFree(argv_w);
+            LOG_ERROR << "Failed to convert command-line argument to UTF-8";
+            return 1;
+        }
+
+        str.resize(static_cast<size_t>(written - 1)); // Exclude the terminating NUL.
+        args.push_back(std::move(str));
     }
     LocalFree(argv_w);
 
