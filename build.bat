@@ -2,7 +2,8 @@
 setlocal EnableExtensions
 title NEXORA - Windows Release Builder
 
-cd /d "%~dp0"
+for %%I in ("%~dp0.") do set "SOURCE_DIR=%%~fI"
+cd /d "%SOURCE_DIR%"
 echo.
 echo ========================================
 echo       NEXORA Windows Release Build
@@ -52,7 +53,7 @@ if errorlevel 1 (
 
 echo.
 echo [2/3] Configuring NEXORA (Ninja / MSVC / Release)...
-cmake -S "%~dp0" -B "%~dp0build\windows-ninja-release" -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake -S "%SOURCE_DIR%" -B "%SOURCE_DIR%\build\windows-ninja-release" -G Ninja -DCMAKE_BUILD_TYPE=Release
 if errorlevel 1 (
     echo.
     echo [ERROR] CMake configuration failed.
@@ -63,7 +64,7 @@ if errorlevel 1 (
 
 echo.
 echo [3/3] Compiling NEXORA...
-cmake --build "%~dp0build\windows-ninja-release" --parallel 6
+cmake --build "%SOURCE_DIR%\build\windows-ninja-release" --parallel 6
 if errorlevel 1 (
     echo.
     echo [ERROR] Build failed. Review the compiler error messages above.
@@ -76,12 +77,12 @@ echo             BUILD SUCCESS
 echo ========================================
 echo.
 echo Output files:
-echo   %~dp0build\windows-ninja-release\NEXORA.exe
-echo   %~dp0build\windows-ninja-release\NEXORA_Subprocess.exe
+echo   %SOURCE_DIR%\build\windows-ninja-release\NEXORA.exe
+echo   %SOURCE_DIR%\build\windows-ninja-release\NEXORA_Subprocess.exe
 echo.
-if exist "%~dp0build\windows-ninja-release\NEXORA.exe" (
+if exist "%SOURCE_DIR%\build\windows-ninja-release\NEXORA.exe" (
     echo Starting NEXORA...
-    start "" "%~dp0build\windows-ninja-release\NEXORA.exe"
+    start "" "%SOURCE_DIR%\build\windows-ninja-release\NEXORA.exe"
 )
 echo.
 pause
