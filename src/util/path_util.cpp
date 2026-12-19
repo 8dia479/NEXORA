@@ -5,6 +5,12 @@
 #if defined(_WIN32)
 #include <windows.h>
 #include <shlobj.h>
+
+// Windows headers define DeleteFile as an ANSI/Unicode API macro.
+// Keep PathUtil::DeleteFile as a C++ member function in this translation unit.
+#ifdef DeleteFile
+#undef DeleteFile
+#endif
 #else
 #include <unistd.h>
 #include <linux/limits.h>
