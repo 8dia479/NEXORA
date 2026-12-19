@@ -64,6 +64,9 @@ Empty browser (1 tab)     1/0/0/0       1          255 MB       137 MB       46.
 - **Windows**: Windows 10/11 x64, Visual Studio 2022 (MSVC with C++17/20 support), CMake 3.20+
 - **Cross-Platform / Test Harness**: Linux / macOS, GCC 11+ or Clang 13+, CMake 3.20+, Ninja
 
+### Building on Windows (one click):
+Double-click `build.bat` in the repository root. It initializes the Visual Studio C++ environment, configures the Release build with CMake + Ninja, builds with 6 parallel jobs, and launches `NEXORA.exe` when the build succeeds. Requirements: Visual Studio with the **Desktop development with C++** workload, CMake 3.20+, and Ninja on `PATH`.
+
 ### Building on Windows with Visual Studio 2022 / MSVC:
 ```cmd
 mkdir build
