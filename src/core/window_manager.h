@@ -6,6 +6,11 @@
 #include <memory>
 #include <mutex>
 
+// Avoid the Win32 CreateWindow macro rewriting WindowManager::CreateWindow.
+#ifdef CreateWindow
+#undef CreateWindow
+#endif
+
 namespace nexora::core {
 
 class WindowManager {
