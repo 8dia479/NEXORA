@@ -2,6 +2,10 @@
 #include "engine/cef_app_handler.h"
 #include "util/logger.h"
 
+#include <string>
+#include <utility>
+#include <vector>
+
 #if defined(_WIN32)
 #include <windows.h>
 #include <shellapi.h>
