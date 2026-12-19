@@ -185,7 +185,7 @@ bool BrowserWindow::Create(int x, int y, int width, int height, bool maximized) 
     wc.lpfnWndProc = BrowserWindow::WndProc;
     wc.hInstance = GetModuleHandleW(nullptr);
     wc.lpszClassName = L"NEXORA_BrowserWindow";
-    wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
+    wc.hCursor = LoadCursorW(nullptr, MAKEINTRESOURCEW(32512));
     wc.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
     RegisterClassExW(&wc);
 
