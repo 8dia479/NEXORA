@@ -51,8 +51,9 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
     LocalFree(argv_w);
 
     for (auto& s : args) {
-        argv_vec.push_back(&s[0]);
+        argv_vec.push_back(s.data());
     }
+    argv_vec.push_back(nullptr); // Match the conventional argv[argc] terminator.
 
 #if defined(NEXORA_ENABLE_CEF)
     CefMainArgs main_args(hInstance);
